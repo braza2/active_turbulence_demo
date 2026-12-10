@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore flocking, angular memory, and collective motion in a live particle simulation.">
+  <title>Active Turbulence Lab</title>
+  <link rel="stylesheet" href="./src/lab.css">
+  <script type="module" src="./src/lab.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">ACTIVE MATTER / INTERACTIVE SIMULATION</p>
+      <h1>Active Turbulence Lab</h1>
+      <noscript>Enable JavaScript to run the simulation.</noscript>
+      <p class="intro">Explore how particles flock, turn, and organize through local interactions.</p>
+    </header>
+    <div class="workspace">
+      <section class="view" aria-labelledby="field-title">
+        <div class="panel-top">
+          <h2 id="field-title">Particle field</h2>
+          <div class="view-options">
+            <label class="sr-only" for="field-mode">Field view</label>
+            <select id="field-mode">
+              <option value="particles">Particles</option>
+              <option value="trails">Particle trails</option>
+              <option value="vorticity">Local vorticity</option>
+            </select>
+            <span id="field-status">Running</span>
+          </div>
+        </div>
+        <canvas id="field" aria-label="Animated particle orientations or local flow curl in a periodic square" role="img"></canvas>
+        <div class="panel-bottom">
+          <span id="legend">Color shows heading</span>
+          <span id="time">t = 0.0</span>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="Simulation controls and measurements">
+        <section class="controls">
+          <h2>Experiment</h2>
+          <label for="preset">Preset</label>
+          <select id="preset">
+            <option value="vortices">Polar vortices</option>
+            <option value="flock">Vicsek flock</option>
+            <option value="disorder">Vicsek disorder</option>
+            <option value="polar">Polar angular memory</option>
+            <option value="nematic">Nematic angular memory</option>
+          </select>
+          <p id="preset-description"></p>
+          <label for="strength"><span id="strength-label">Angular noise</span><output id="strength-value" for="strength"></output></label>
+          <input id="strength" type="range">
+          <label for="seed">Random seed</label>
+          <input id="seed" type="number" value="1" min="0" max="4294967295" step="1" required>
+          <div class="actions">
+            <button type="button" id="toggle">Pause</button>
+            <button type="button" id="step" disabled>Step</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </section>
+        <section class="measurements">
+          <h2>Global order</h2>
+          <div class="metric">
+            <label for="polar-meter">Polar <span id="polar-value">0.00</span></label>
+            <meter id="polar-meter" min="0" max="1" value="0"></meter>
+          </div>
+          <div class="metric nematic">
+            <label for="nematic-meter">Nematic <span id="nematic-value">0.00</span></label>
+            <meter id="nematic-meter" min="0" max="1" value="0"></meter>
+          </div>
+          <p>Polar measures shared heading. Nematic measures shared axis, including opposite headings.</p>
+        </section>
+      </aside>
+    </div>
+    <footer>
+      <span>Periodic boundaries · Constant particle speed</span>
+      <div>
+        <a href="https://doi.org/10.1103/PhysRevLett.75.1226">Vicsek</a>
+        <a href="https://doi.org/10.1038/nature10874">Sumino et al.</a>
+        <a href="https://doi.org/10.1103/PhysRevLett.114.168001">Nagai et al.</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

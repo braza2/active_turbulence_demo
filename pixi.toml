@@ -1,0 +1,19 @@
+[workspace]
+name = "active_turbulence_demo"
+description = "Development tools for the active turbulence demo and its legacy model audit"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+[dependencies]
+python = "3.11.*"
+numpy = "1.26.*"
+pypdf = ">=5,<8"
+nodejs = "22.*"
+
+[pypi-dependencies]
+nptyping = "==1.4.4"
+
+[tasks]
+test-legacy = "python -B -m unittest discover -s legacy -p test_vicsek_class.py -v"
+test-simulation = "node --test tests/*.test.mjs"
+serve = "python -m http.server 8765 --bind 127.0.0.1"

@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pixi environment
+/.pixi/
+
+# Local snapshot of the original project and collected papers
+/legacy/
